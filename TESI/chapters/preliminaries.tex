@@ -1,0 +1,403 @@
+\documentclass[../main.tex]{subfiles}
+
+\begin{document}
+
+\chapter{Preliminaries}
+\label{ch:pre}
+
+In this chapter we state the main theorems and references we are going to use. In case the proof of some result is useful for the rest of the paper we will give a sketch.
+
+\section{Model Completeness}
+\label{sec: model-completeness}
+
+In this section we remind the reader some facts about universal theories and their model completion (when exists).
+The main reference for this section is https://karlin.mff.cuni.cz/~krajicek/pillay-mt.pdf.
+
+\begin{theorem}
+
+	Let $T$ be some theory for some f.o.l $L$. The following facts hold:
+	\begin{enumerate}
+		\item	$Mod(T_{\forall}) = \{M :\exists N \models T, M \leq N \}$
+		\item	$Mod(T_{\forall\exists}) =\{M : \exists \lambda \exists (N_i : i < \lambda) \text{ increasing sequence in } Mod(T) \text{ such that } M \prec \bigcup_i N_i \} $
+	\end{enumerate}
+
+\end{theorem}
+
+\begin{proof}
+
+	\begin{enumerate}
+		\item	$\supseteq$ is immediate, so we prove $\subseteq$. Let $M \models T_{\forall}$.
+			We want to find $N \models T$ such that $M \leq N$. Equivalently we prove that $qf-tp(M) \cup T$ is consistent.
+			By contradiction, it is finitely inconsistent. Let $\phi(m_1,..,m_k) \in qf-tp(M), \psi \in T$ witnessing inconsistency.
+			Then $T \models \neg \exists y_1,..,y_k \phi(y_1,..,y_k)$ so $\neg \exists y_1,..,y_k \phi(y_1,..,y_k) \in T_{\forall}$.
+			But $M \models T_{\forall}$, contradiction.
+		
+		\item	$\supseteq$ is immediate, so we prove $\subseteq$. Let $M \models T_{\forall \exists}$.
+			Let $L'$ be the language obtained from $L$ after Morleyzation of formulas of the form $\exists .. (q.f.)$ (we denote such a set of formulas $L_{\dot,\Sigma_1}$ 
+			and let $T'$ the corresponding theory.
+			Explicitly, $T' = \{ \forall x R_{\phi}(x) \iff \phi(x) : \phi(x) \in L_{x,\Sigma_1}\}$.
+			It is immediate that $Mod(T) = Mod(T')$. Let $F,U$ be the functors expanding and reducing respectively.
+			It is easy to see that $Mod(T'_{\forall}) = Mod(T_{\forall \exists})$.
+			Then, by the previous item, for some $N \models T$ we have $F(M) \leq F(N) \models T'$
+			Let $M_1$ be such that $F(M) \prec M_1, F(N) \leq M_1$.
+			To see that such $M_1$ exists it is enough showing that $tp(F(M)) \cup qf-tp(F(N))$ is consistent.
+			By contradiction let $\phi(m_1,..,m_k) \in tp(F(M)), \psi(n_1,..,n_k, m_1,..,m_k) \in qf-tp(F(N))$ (with $n_1,..,n_k \not \in M$) be inconsistent.
+			Equivalently $\exists x_1,..,x_k,y_1,..,y_k \phi(x_1,..,x_k) \land \psi(y_1,..,y_k,x_1,..,x_k)$ inconsistent.
+			Convert $\psi$ to its equivalent in the original language, with some abuse of notation we write $U(\psi)$.
+			Observe that $U(\psi) \in L_{y_1,..,y_k,x_1,..,x_k, \Sigma_1}$, so that 
+			$F(N) \models \exists y_1,..,y_k \psi(y_1,..,y_k,m_1,..,m_k) \Rightarrow 
+			N \models \exists y_1,..,y_k U(\psi(m_1,..,m_k)) \Rightarrow
+			M \models \exists y_1,..,y_k U(\psi(m_1,..,m_k)) \Rightarrow
+			F(M) \models \exists y_1,..y_k \psi(y_1,..,y_k,m_1,..,m_k)$, contradiction as $F(M)$ witnesses consistency.
+
+			Now one can do the same for $M_1$ to find $M_1 \leq N_1 \models T'$ and $M_2$ such that $M_1 \prec M_2$ and $N_1 \leq M_2$.
+			Let $M_{\omega} ' = \bigcup_{n < \omega} M_n$ and let $M_{\omega} = U(M_{\omega})$.
+			Then it is immediate that $M \prec M_{\omega}$ and $M_{\omega} = \bigcup_{n < \omega} U(N_n) \in Mod(T_{\forall \exists})$ as 
+			$(U(N_n) : n < \omega) \subseteq Mod(T)$.
+	\end{enumerate}
+
+\end{proof}
+
+
+\begin{definition}
+	Let $T$ universal theory and let $M \models T$. We say that $M$ is existentially clodes (e.c.) if 
+	for every $N \models T$ for every $\phi \in L_{\emptyset,\exists}(M)$ $M \models \phi \iff N \models \phi$
+\end{definition}
+
+In the following theorem we say that e.c. models exist, are somewhat dense (with the reverse of the pre-order given by embeddings) and state other important properties.
+
+\begin{theorem}
+	
+	Let $T$ universal theory. Then the following hold:
+	\begin{enumerate} 
+		\item	$e.c.$ models for $T$ exist. Furthermore any model embeds in an e.c. model. We can also make request on the cardinality:
+			if $M \models T$ then we can find $N \models T$ e.c. such that $|N| \leq L(M)$.
+
+		\item	If we take $T' \in L_{\emptyset,\forall\exists}$ such that $T'_{\forall} = T$, then $Mod(T') \supseteq \{M \models T : M \text{ e.c. model }\}$
+		\item	If $M,N \models T$ and $a \subseteq M, b \supseteq N$ with $etp_M(a) \subseteq etp_N(b)$ then we can find $K \models T$ and $f: M \to K, g: N \to K$ 
+			embeddings with $f(a) = g(b)$.
+		\item	Let $M$ e.c. model for $T$ and let $a \subseteq M$. Then $etp_M(a)$ is maximal among $\{etp_N(b) : N \models T, b \subseteq N\}$.
+		\item	Let $\phi(x) \in L_{x,\Sigma_1}$ and let $M$ e.c. model of $T$. Then there exists $\psi_M(x) \in L_{x,\Pi_1}$ such that 
+			$M \models \phi(x) \iff \psi_M(x)$ 
+			(note that one can consider $\phi(x) \in L_{x,\forall}$, write it as $\neg \neg \phi$ and apply the statement to $\neg \phi$.
+			This gives that one can convert an universal formula into an existential one as well. So duality holds)
+	\end{enumerate}
+
+\end{theorem}
+
+In the following we define model-completeness and explain how it relates with e.c. models.
+
+\begin{definition}
+	A theory $T$ is said to be model-complete if for any $M,N \in T$ and $f: M \to N$ embedding we have $f$ elementary map.
+	Equivalently for every $M \models T$ we have $T \cup qf-tp(M)$ complete theory in $L(M)$.
+\end{definition}
+
+Some quick observations:
+\begin{itemize}
+	\item	$T$ has Q.E implies $T$ model-complete
+	\item	$T$ model-complete implies $T \equiv T_{\forall\exists}$: in fact $Mod(T)$ is already closed under union of chains. 
+		In practice often this corresponds to adding axioms of the form "$\forall$ configuration $\exists$ a point realizing such configuration".
+\end{itemize}
+
+The following is a characterization of model-completeness.
+
+\begin{theorem}
+	
+	Let $T$ be any theory. Then tfae:
+	\begin{enumerate}
+		\item	$T$ model-complete
+		\item	$Mod(T) = \{M \models T_{\forall} : M e.c. \}$
+		\item	$Mod(T) \subseteq \{M \models T_{\forall} : M e.c.\}$
+		\item	for every $\phi(x) \in L_x$ there exist $\psi(x) \in L_{x,\forall}, \theta \in L_{x,\exists}$ such that $T \models \phi(x) \iff \psi(x) \land \phi(x) \iff \theta(x)$
+			(note that model-completeness reduces to $\Delta_1$ while Q.E. reduces to $\Delta_0$)
+		\item	for every $M,N \models T$ such that $M \leq N$ there exists $M'$ such that $M \prec M', N \leq M'$
+	\end{enumerate}
+\end{theorem}
+
+Note that if $T$ is model-complete and happens to have an initial object, then $T$ is complete.
+
+\begin{definition}
+	Let $T,T'$ be any theory. We say that $T'$ is model companion of $T$ if:
+	\begin{enumerate}
+		\item	$T'_{\forall} = T_{\forall}$
+		\item	$T'$ model-complete
+	\end{enumerate}
+\end{definition}
+
+Note that $T'$ model companion of $T$ is the same as $T'$ model-companion of $T_{\forall}$.
+If $T$ universal, denote $e.c.(T) = \{M \models T: M e.c.\}$.
+
+\begin{theorem}
+
+	Let $T$ be any theory. Then the following hold:
+	\begin{enumerate}
+		\item	$T$ admits model companion if and only if $e.c.(T_{\forall})$ elementary class.
+		\item	If $T'$ is model companion of $T$ then $Mod(T') = e.c.(T_{\forall})$, in particular it is unique up to axiomatization.
+		\item	If $T'$ is model companion of $T$ and $T_{\forall}$ has amalgamation, then $T'$ has Q.E.
+	\end{enumerate}
+
+\end{theorem}
+
+
+\section{Syntactical Lemmas}
+\label{Syntactical Lemmas}
+
+
+
+
+
+\section{Setup}
+\label{Setup}
+
+In the following:
+\begin{itemize}
+	\item	$L$ is some fixed f.o.l.
+	\item	$T$ is some fixed complete theory with Q.E., obtained as the model completion of some universal theory with amalgamation.
+	\item	$M \models T$, tipically countable and saturated
+	\item	$N$ is some fixed $|M|^+$-saturated elementary extension of $M$.
+	\item	$\U$ is a monster model for $T$. 
+	\item	$L$ is equipped with two sorts, one for $N$ and the other for $M$.
+	\item	$x,z$ are tuple of variables ranging in the sorts for $N,M$ respectively.
+	\item	$\Lang$ is the language of pattern (which will be introduced later).
+	\item	the variables for $\Lang$ will be denoted $\vx,\vy,\vz,..$ and any formula,type or syntactical object in this font 
+		is intended to be a formula, type or syntactical object of $\Lang$. 
+\end{itemize}
+
+We will often work with $S_x(M)$, which can be identified with $N^x / \equiv_M$. 
+It is clear that if we take a formula of the form $\phi(x,z)$, then for every $a,a' \in N^x$ such that $a \equiv_M a'$, we get $N \models \forall z \phi(a,z) \iff \phi(a',z)$.
+This allows us to write, given $b \in M$,  $N \models \phi((a)_{\equiv_M},b)$. 
+If $p(x) = tp_N(a/M)$ we may also write $S_x(M) \models \phi(p(x),b)$ and consequently $\phi(S_x(M),b) := \{p(x) \in S_x(M) : \phi(x,b) \in p(x)\}$ 
+(even tough $S_x(M)$ is never considered an $L$-structure).
+
+\section{What is a pattern?}
+\label{what is a pattern?}
+
+Intuitively, a pattern is some configuration that we try to omit.
+As proved in --prop 3.12(4), Hrushovski--, $\J$ contains only elements with maximal atomic type in the language of patterns.
+This is equivalent to saying that in $\J$ are those elements that omit as many patterns as possible.
+We let example illustrate this:
+
+\begin{example}	caso dlo
+
+	Consider $L = \{<\}$ and let $T = T_{lo}$. Taking the model completion of $T$ we get $T_{dlo}$.
+	Now let $M \models T_{dlo}$ and let $N$ be $|M|^+$-saturated elementary extension. Let $x,y$ be some tuples of variables.
+	Let $\phi_1(x,y),..,\phi_n(x,y),\theta(y) \in L$ and consider $a \in N^x$.
+	Then by definition $N^x/\equiv_M \models \R_{(\phi_1,..,\phi_n;\theta}((a))$ if $\neg \exists m \in \theta(M^y) \bigwedge_{i=1,..,n} \phi_i(a,m)$.
+	In other words the configuration, or better: pattern, given by $\theta(y) \land \bigwedge_{i=1,..,n} \phi_i(x,y)$ is omitted taking $x=a$.
+	In this particular case it is relatively easy to understand what this means. 
+	In fact by Q.E. $\theta(y) \land \bigwedge_{i=1,..,n} \phi_i(x,y)$ can only express the relative positions of $x,y_1,..,y_k$ (if those are the variables occurring).
+	Just to make an example suppose it expresses $y_1 < y_2 < x < y_3$ and let $a^+,a^- \in N$ such that for every $m \in M$, $a_+ \models x > m$, $a_- \models x<m$.
+	Then $a^+$ omits the pattern as it can't be $m \models a^+ < y_3$ for some $m \in M$ and similarly $a^-$ omits as well.
+	So $a^+,a^- \models \R_{\phi_1,..,\phi_n;\theta}(x)$.
+	Instead fix $m_1,m_2 \in M$ and let $a \in N$ such that $m_1 < a < m_2$.
+	Then $N/\equiv_M \not \models \R_{(\phi_1,..,\phi_n;\theta)}(a)$.
+	At this point one may notice that there are only 3 possible kinds of configurations for $x,y_1,..,y_n$ (modulo renaming of variables in $y$):
+	\begin{enumerate}
+		\item	$x <? y_i$ for every $i = 1,..,n$
+		\item	$x >? y_i$ for every $i = 1,..,n$
+		\item	$y_1 <? y_2 <? .. <? y_m <? x <? y_{m+1} <? .. <? y_n$ for some $m = 1,..,n-1$
+	\end{enumerate}
+	where $<?$ can either mean $<$ or $\leq$.
+
+	Let $t_1,t_2,t_3$ be pattern of the first, second and third kind respectively.
+	Then:
+	\begin{enumerate}
+		\item	$a^+$ is the only element in $N/\equiv_M$ satisfing $\R_{t_1}$
+		\item	$a^-$ is the only element in $N/\equiv_M$ satisfing $\R_{t_2}$
+		\item	$a^+,a^-$ are the only elements in $N/\equiv_M$ satisfing $\R_{t_3}$
+	\end{enumerate}
+
+	So $\J \cong \{a^+,a^-\}$. As $a^+ \models \neg \R_{t_2}$ we have $Aut(\J) = \{Id\}$.
+
+\end{example}
+
+
+\begin{example} example A.5 Hrushovski
+
+	Let $L$ be f.o.l with two sorts, $A$ and $B$, for tournaments and players respectively. 
+	We let $x,y$ single and countable tuples of variables of sort $A,B$ respectively and let $L = \{G\} \cup \{c_n : n < \omega\}$, 
+	where $G$ is a ternary relation symbol of sort $\langle A,B,B \rangle$ and each $c_n$ is a costant symbol of sort $B$.
+	We let $T$ be the theory axiomatizing tournaments, that is:
+	\begin{itemize}
+		\item	$\forall x \forall y,y' \ G(x,y,y') \ XOR \  G(x,y',y)) $
+		\item	$\forall x \forall y \bigg( G(x,y,c_n) \iff \bigwedge_{i = 0,..,n-1} x = c_i \bigg)$
+	\end{itemize}
+
+	$T$ admits model completion $T'$??
+	%When $G(a,b,b')$ holds we say that in the tournament $a$ the player $b$ lost against player $b'$.
+	%Given $a$ tournament and $b$ player there are two obvious definable sets: 
+	%$D(efeats)_{a,b} :=\{b': G(a,b,b')\}$ and $V(ictories)_{a,b} := \{b': G(a,b',b)\}$ that is the sets of players who lost or won against $b$ in the tournament $a$ respectively.
+	%$T$ is a universal theory that admits model completion. This is obtained by adding axioms like: given $a$, $b_1,..,b_n,b_1',..,b_n'$ there exists $d$ such that
+	%$\bigwedge_{i=1,..,n} G(a,b_i,d) \land \bigwedge_{i=1,..,n} G(a,d,b_i')$.
+	%Now if we don't do this carefully we could contradict the axioms regarding constants. 
+	%For example we can't add the axioms $\exists d \ G(a,c_0,d) \land G(a,d,c_1)$.
+	%We need to exclude constants from the effect of the new axioms. Maybe we should put a unary relation symbol $C$ expressing constant elements.
+	
+	Now let $M \models T'$, $t$ be a pattern and $a \in N^x/\equiv_M$. 
+	By Q.E. $t$ can only express the outcomes of the games played in the tournament $x$ among the players $y_1,..,y_n$ (if those are the variable occurring in $t$).
+	If $t$ is a pattern occurring in a linear order, then it can't be omitted by $a$ since $c_0 < c_1 < .. \in G(a)$.
+	Any other $t$ can be omitted by any $a$ such that $G(a)$ is a linear order.
+	So $\J = \{(a)_{\equiv_M} : G(a) \text{ linear order }\}$. Perchè dovrebbe essere $\J = 1$??
+\end{example}
+
+
+
+
+The following is remark 1.1 from Simon.
+
+\begin{exercise}
+
+	Let $A \subseteq S_x(M)$ open. Then tfae:
+	\begin{enumerate}
+		\item	$A$ p-open
+		\item	for all $\phi(x,b)$ such that $\phi(S_x(M),b) \subseteq A$ there exists $\theta(z) \in tp(b/\emptyset)$ such that
+			for all $b' \in \theta(M) \ \phi(S_x(M),b') \subseteq A$ 
+	\end{enumerate}
+
+\end{exercise}
+
+\begin{proof}
+
+	\begin{itemize}
+		\item	$1) \Rightarrow 2)$: 
+			Let $p(x) \in A$. Then there must exist $\psi_p(x,z), \theta_p(z) \in L$ such that $p(x) \in \neg R_{\psi_p,\theta_p}(S_x(M)) \subseteq A$.
+			This is equivalent to saying that:
+			\begin{itemize}
+				\item	$\exists b' \in \theta(M) \ \psi_p(x,b') \in p(x)$
+				\item	$\bigcup_{b' \in \theta(M)} \psi_p(S_x(M),b') \subseteq A$, where $\psi_p(q(x),b')$ holds iff $\psi_p(x,b') \in q(x)$.
+					If we take $q(x) = tp(a/M)$, then saying $\psi(q(x),b')$ holds is the same as saying $\psi(a,b')$ holds.
+					So, if we step back from $S_x(M)$ to $N$, the condition becomes $\bigcup_{b' \in \theta(M)} \psi_p(S_x(M),b') \subseteq A$.
+			\end{itemize}
+
+			The first condition tells us that $S_x(M) \models psi_p(p(x),b')$.
+			Then 
+			\[
+				\phi(S_x(M),b) \subseteq \bigcup_{S_x(M) \models phi(q(x),b)} \{p(x)\} 
+				\subseteq \bigcup_{p(x) \models \phi(x,b)} \bigcup_{b' \in \theta_p(M)} \psi_p(S_x(M),b')
+			\]
+			By compactness we can extract 
+			\[
+				\phi(S_x(M),b) \subseteq \bigcup_{i = 1,..,n} \psi_i(S_x(M),b_i') \text{ with } b_1' \in \theta_1(M),.., b_n' \in \theta_n(M)
+			\]
+
+			This implies that $N \models \forall x \ \bigg( \phi(x,b) \to \bigvee_{i = 1,..,n} \psi_i(x,b_i') \bigg)$.
+			By elementarity $M$ models the same. Now consider 
+			\[
+				\theta(z) : \forall x \ \bigg( \phi(x,z) \to \bigvee_{i = 1,..,n} \exists y (\theta_i(y) \land \psi_i(x,y)) \bigg)
+			\]
+
+			It is immediate that $\theta(z) \in tp(b/\emptyset)$.
+			Now let $M \models \theta(c)$. Let $d_1,..,d_n \in M$ such that $M \models \forall x \bigg( \phi(x,c) \to \bigvee_{i = 1,..,n} \theta_i(d_i) \land \psi_i(x,d_i) \bigg)$.
+			By elementarity $N \models \forall x \bigg( \phi(x,c) \to \bigvee_{i = 1,..,n} \theta_i(d_i) \land \psi_i(x,d_i) \bigg)$.
+			This is the same as $\phi(S_x(M),c) \subseteq \bigcup_{i = 1,..,n} \psi_i(\mathcal{U},d_i) \subseteq A$.
+			So we have $\theta(z)$ is the formula we were looking for.
+
+		\item	$2) \Rightarrow 1)$:
+			Since $A$ open we can write 
+			\[
+				A = \bigcup_{\phi(\mathcal{U},b) \subseteq A, b \in M} \phi(\mathcal{U},b) \subseteq 
+				\bigcup_{\phi(\mathcal{U},b) \subseteq A, b \in M} \neg R_{\phi,\theta_{\phi}}
+			\]
+			where $\theta_\phi (z) $ is the formula given by hypothesis.
+
+	\end{itemize}
+
+\end{proof}
+
+
+\section{Indiscernibles}
+\label{sec: indiscernibles}
+
+\section{Ellis}
+\label{sec: ellis}
+
+\section{Lascar}
+\label{sec: lascar}
+
+The main reference for this section is --creche course--. In particular we can define an adjacency relation $L_1$ between elements of $\U$, given by: 
+$\forall a,b \in \U \ a L_1 b \iff \exists M' \prec \U \ a \equiv_{M'} b$.
+This results in a graph, whose connected components partition $\U$ exactly as the $\emptyset$-Lascar types.
+We denote $a L_{\infty} b$ the relation of being in the same connected component and $L_{\infty}(a)$ the type (taking $a$ as a parameter) describing the $\emptyset$-Lascar type of $a$.
+
+Now we want to put the $L_1$ relation on $S_x(M)$ instead.
+We say that $p L_1 q$ if there exist $n_1,n_2 \in N^x$ such that $tp(n_1/M) = p,  tp(n_2/M) = q$ and $n_1 L_1 n_2$.
+If we define a distance as the minimum number of edges needed to arrive from one point to another, the definition above reduces the distance at most by 2.
+In particular we can define $L_{\infty}$ on $S_x(M)$ as above and get the same partition.
+More precisely: $n_1 \equiv_M n_2$ implies that $n_1 L_1 n_2$, so that by transitivity of $L_{\infty}$ we get $n_1 L_{\infty} n_2 \iff tp(n_1/M) L_{\infty} tp(n_2/M)$.
+This implies that $L_{\infty}$ does not actually even depend from $M$: the partition generated by $L_{\infty}$ considered in $\U$ or $\S_x(M)$ are the same.
+Since the former does not depend on $M$, we get that: given $M_1,M_2 \prec \U$ there is a correspondece between Lascar types on $S_x(M_1)$ and $S_x(M_2)$.
+It is given by: $L_{\infty}^{S_x(M_1)}(tp(a/M_1)) \mapsto L_{\infty}^{\U}(a) \mapsto L_{\infty}^{S_x(M_2)}(tp(a/M_2))$.
+
+It is important to stress out that $L_1$, as a relation on $\U$, is type-definable in the following way:
+\begin{itemize}
+	\item	let $\lambda = |L|$.
+	\item	let $w$ be a tuple of length $\lambda$ and $z$ single variable.
+	\item	let $\langle \psi_i(z,w \restriction i) : i < \lambda \rangle$.
+	\item	let $q(w) = \{ \exists z \psi_i(z,w \restriction i) \to psi(w_i,w \restriction i) : i < \lambda\}$.
+	\item	let $x',x''$ tuples of variable of the same length of $x$.
+	\item	let $p(w,x',x'') = q(w) \bigcup \{\phi(x',w) \iff \phi(x'',w) : \phi(x,w) \in L\}$
+	\item	let $p_1(x',x'') = \exists w p(w,x',x'')$
+\end{itemize}
+One can check that $p_1$ is the type without parameters defining $L_1$.
+This also allows, for a fixed couple $(r,s) \in S_x(M)^2$, to express $r L_1 s$ as $\exists x',x'' r(x') \land s(x'') \land p_1(x',x'')$.
+In particular, $r \not L_1 s$ is the same as $r(x') \land s(x'') \land q(w) \land \{\phi(x',w) \iff \phi(x'',w) : \phi(x,w) \in L\}$ inconsistent.
+Then tfae:
+\begin{enumerate}
+	\item	$r \not L_1 s$
+	\item	there exist:
+		\begin{itemize}
+			\item	$\theta(w) \in \{\land\}q(w)$
+			\item	$\phi_1(x,w),..\phi_n(x,w) \in L$
+		\end{itemize}
+		such that $r(x') \land s(x'') \land \theta(w) \land \bigwedge_{i=1,..,n} \phi_i(x',w) \iff \phi(x'',w)$ inconsistent.
+\end{enumerate}
+
+If we replace $w$ with $z$ (ranging only in $M$), the equivalence still holds by elementarity.
+This suggests to see $S_x(M)$ as a structure in the language $\Lang$ to obtain that $\atp(p,q)$ already expresses $r \not L_1 s$.
+In fact we obtain the following:
+\begin{theorem}
+	Let $p,q \in S_x(M)$ and let $f: S_x(M) \to S_x(M)$ $\Lang$-morphism such that $f(p) = f(q)$.
+	Then $p L_1 q$.
+\end{theorem}
+
+\begin{proof}
+	By contradiction $p \not L_1 q$. Then $\atp(p,q)$ expresses $r \not L_1 s$ and since $f$ morphism the same goes for $\atp(f(p),f(q))$.
+	But, as $f(p) = f(q)$, this means $f(p) \not L_1 f(p)$, contradiction.
+\end{proof}
+
+As observed, $p L_1 q$ totally depends from $\atp(p,q)$. Another consequence is that we can consider $L_1$ on $\J$.
+In fact, let $f,g: \J \to S_x(M)$ morphisms and let $p,q \in \J$. Then $\atp(f(p),f(q)) = \atp(p,q) = \atp(g(p),g(q))$.
+Therefore $f(p) L_1 f(q) \iff g(p) L_1 g(q)$.
+
+\begin{theorem}
+	Let $p \in S_x(M)$ and let $r: S_x(M) \to \J$ retraction. Then $p L_1 r(p)$.
+\end{theorem}
+
+\begin{proof}
+	In fact $r(p) = r(r(p))$.
+\end{proof}
+
+Let $Las_M$ denote the set of classes given by $L_{\infty}$ on $S_x(M)$. 
+Above we have observed that $Las_M$ does not depend on $M \prec \U$.
+So it is natural to ask if there is some canonical structure that encodes the Lascar type. 
+The following shows that $\J$ is the canonical structure we are looking for.
+Denote $Las_{\J}$ the set of classes given by $L_{\infty}$ on $\J$.
+We identify $\J$ with a subset of $S_x(M)$ since, as observed above, the embedding doesn't affect the Lascar relation.
+
+\begin{theorem}
+	There is a correspondence between $Las_{\J}$ and $Las_M$. It is given by $L_{\infty,\J}(a) \mapsto L_{\infty,M}(a)$.
+	With this identification in mind we write $Las_{\J} = Las_M$.
+\end{theorem}
+
+\begin{proof}
+	$\subseteq$ is clear, so we prove $\supseteq$: let $r: S_x(M) \to \J$ and observe that $L_{\infty,M}(a) = L_{\infty,M}(r(a))$. 
+	So $L_{\infty,M}(a)$ corresponds to $L_{\infty,\J}(r(a))$.
+\end{proof}
+
+
+
+\begin{example}
+    
+\end{example}
+
+\end{document}
