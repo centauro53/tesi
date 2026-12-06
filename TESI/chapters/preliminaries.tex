@@ -311,6 +311,10 @@ The following is remark 1.1 from Simon.
 \section{Ellis}
 \label{sec: ellis}
 
+\section{$S$ as a functor}
+\label{sec: $S$ as a functor}
+
+
 \section{Lascar}
 \label{sec: lascar}
 
@@ -392,6 +396,70 @@ We identify $\J$ with a subset of $S_x(M)$ since, as observed above, the embeddi
 \begin{proof}
 	$\subseteq$ is clear, so we prove $\supseteq$: let $r: S_x(M) \to \J$ and observe that $L_{\infty,M}(a) = L_{\infty,M}(r(a))$. 
 	So $L_{\infty,M}(a)$ corresponds to $L_{\infty,\J}(r(a))$.
+\end{proof}
+
+
+The following theorem gives a way of representing any fixed $g \in G := Aut(\J)$.
+
+\begin{theorem}
+	Let $g \in G$. Then there exist:
+	\begin{itemize}
+		\item	$j: \J \to S(\U)$ embedding
+		\item	$h \in Aut(\U)$ extending $f$
+	\end{itemize}
+	such that $S(e) \circ S(h) \circ j = S(e) \circ j \circ g$. 
+	Since $S(e)$ is just restriction on parameters, identifing elements of $\J$ with their copy in $S(\U)$, this is equivalent to saying that:
+	$\forall p \in \J \ S(h)(p) \restriction M = g(p) \restriction M$.
+\end{theorem}
+
+\begin{proof}
+	Let $j: \J \to S(\U)$ some embedding, which exists by universality of $S(\U)$.
+	First we want to find $M_0 \prec \U$, $f: M \cong M_0$ such that the following diagram commutes, where $e,e_0$ are elementary embeddings of $M,M_0$ in $\U$ respectively:
+
+	% https://q.uiver.app/#q=WzAsNixbMCwyLCJcXG1hdGhjYWx7UyhVKX0iXSxbMCw0LCJcXG1hdGhjYWx7UyhNXzApfSJdLFswLDAsIlxcbWF0aGNhbHtKfSJdLFsyLDAsIlxcbWF0aGNhbHtKfSJdLFsyLDIsIlxcbWF0aGNhbHtTKFUpfSJdLFsyLDQsIlxcbWF0aGNhbHtTKE0pfSJdLFswLDEsIlxcbWF0aGNhbHtTKGVfMCl9IiwyXSxbNCw1LCJcXG1hdGhjYWx7UyhlKX0iXSxbMiwzLCJnIl0sWzIsMCwiaiIsMl0sWzMsNCwiaiJdLFsxLDUsIlxcbWF0aGNhbHtTKGYpfSIsMl1d
+	\[\begin{tikzcd}
+		{J} && {J} \\
+		\\
+		{S(U)} && {S(U)} \\
+		\\
+		{S(M_0)} && {S(M)}
+		\arrow["g", from=1-1, to=1-3]
+		\arrow["j"', from=1-1, to=3-1]
+		\arrow["j", from=1-3, to=3-3]
+		\arrow["{S(e_0)}"', from=3-1, to=5-1]
+		\arrow["{S(e)}", from=3-3, to=5-3]
+		\arrow["{S(f)}"', from=5-1, to=5-3]
+	\end{tikzcd}\]
+
+	Enumerate $j[\J] = (p_i : i < \lambda)$ and let $q_i = g(p_i)$ for every $i < \lambda$.
+	Consider $r(z) := tp(M) \cup \{ \phi(x,z) \in p_i : \phi(x,M) \in q_i \}$ (where $z$ enumerates $M$).
+	This is finitely consistent: let $\theta(z) \in tp(M)$ and let $\phi_1(x,m) \in q_1,..,\phi_n(x,m) \in q_n$.
+	Then $S_x(\U) \models \neg \R_{(\phi_1,..,\phi_n;\theta)}(q_1,..,q_n)$.
+	As $g$ morphism we get $S_x(\U) \models \neg \R_{(\phi_1,..,\phi_n;\theta)}(p_1,..,p_n)$.
+	This means that $\U \models \exists z \ \theta(z) \land \bigwedge_{i=1,..,n} \phi_i(p_i,z)$.
+	Let $M_0$ be a realization of $r(z)$ in $\U$ and let $f: M \cong M_0$ given by the enumeration.
+	Extend $f$ to $h \in Aut(\U)$. Then in the following diagram the whole rectangle and the one in the bottom commute:
+
+	% https://q.uiver.app/#q=WzAsNixbMCwwLCJcXG1hdGhjYWx7Sn0iXSxbMywwLCJcXG1hdGhjYWx7Sn0iXSxbMCwzLCJcXG1hdGhjYWx7UyhVKX0iXSxbMywzLCJcXG1hdGhjYWx7UyhVKX0iXSxbMCw2LCJcXG1hdGhjYWx7U197TV8wfX0iXSxbMyw2LCJcXG1hdGhjYWx7UyhNKX0iXSxbMCwxLCJnIl0sWzAsMiwiaiIsMl0sWzEsMywiaiJdLFsyLDQsIlxcbWF0aGNhbHtTKGVfMCl9IiwyXSxbMyw1LCJcXG1hdGhjYWx7UyhlKX0iXSxbNCw1LCJcXG1hdGhjYWx7UyhmKX0iLDJdLFsyLDMsIlxcbWF0aGNhbHtTKGgpfSIsMV1d
+	\[\begin{tikzcd}
+		{\J} &&& {\J} \\
+		\\
+		\\
+		{S(U)} &&& {S(U)} \\
+		\\
+		\\
+		{S_{M_0}} &&& {S(M)}
+		\arrow["g", from=1-1, to=1-4]
+		\arrow["j"', from=1-1, to=4-1]
+		\arrow["j", from=1-4, to=4-4]
+		\arrow["{S(h)}"{description}, from=4-1, to=4-4]
+		\arrow["{S(e_0)}"', from=4-1, to=7-1]
+		\arrow["{S(e)}", from=4-4, to=7-4]
+		\arrow["{S(f)}"', from=7-1, to=7-4]
+	\end{tikzcd}\]
+	
+	Then it is clear that $S(e) \circ S(h) \circ j = S(e) \circ j \circ g$.
+
 \end{proof}
 
 
