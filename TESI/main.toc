@@ -9,6 +9,6 @@
 \contentsline {section}{\numberline {2.5}Indiscernibles}{7}{section.2.5}%
 \contentsline {section}{\numberline {2.6}Ellis}{7}{section.2.6}%
 \contentsline {section}{\numberline {2.7}$S$ as a functor}{7}{section.2.7}%
-\contentsline {section}{\numberline {2.8}Lascar}{7}{section.2.8}%
-\contentsline {chapter}{\numberline {3}Ellis group}{11}{chapter.3}%
-\contentsline {section}{\numberline {3.1}Duality}{12}{section.3.1}%
+\contentsline {section}{\numberline {2.8}Lascar}{8}{section.2.8}%
+\contentsline {chapter}{\numberline {3}Ellis group}{13}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Duality}{14}{section.3.1}%

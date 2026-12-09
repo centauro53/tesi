@@ -314,6 +314,18 @@ The following is remark 1.1 from Simon.
 \section{$S$ as a functor}
 \label{sec: $S$ as a functor}
 
+First consider $Mod(T)$ as a category where the objects are the models and the arrows are embeddings.
+Note that, as $T$ is model-complete, embeddings are the same as elementary embeddings.
+Consider then $Mod(\T)$ with arrows morphisms.
+Define $S: Mod(T) \to Mod(\T), A \mapsto S(A), f:A \to B \mapsto S(f): S(B) \to S(A)$, where:
+\begin{itemize}
+	\item	$S(A)$ is the multisorted $\Lang$-structure, where, for each sort $\gamma$, $S_\gamma(A)$ is the set of consistent $\gamma$-complete types with parameters in $A$. 
+	\item	$S(f)(p) = q$ means $\phi(x,a) \in q \iff \phi(x,f(a)) \in p$.
+\end{itemize}
+
+We claim that $S$ is a functor: clearly $S(Id) = Id$ and letting $f: A \to B, g: B \to C$ we have $\phi(x,a) \in S(g)S(f)(p) \iff \phi(x,g(f(a))) \in p \iff \phi(x,a) \in S(g \circ f)(a)$.
+For any $A \models T$ we have $S(A)$ is universal object in $Mod(\T)$ as theorem .. holds.
+
 
 \section{Lascar}
 \label{sec: lascar}
@@ -357,7 +369,8 @@ Then tfae:
 \end{enumerate}
 
 If we replace $w$ with $z$ (ranging only in $M$), the equivalence still holds by elementarity.
-This suggests to see $S_x(M)$ as a structure in the language $\Lang$ to obtain that $\atp(p,q)$ already expresses $r \not L_1 s$.
+This suggests to see $S_x(M)$ as a structure in the language $\Lang$ to obtain that $\atp(r,s)$ already expresses $r \not L_1 s$.
+We will write informally $\atp(r,s) \models L_1(r,s)$ or $\atp(r,s) \models \neg L_1(r,s)$ based on what the type decides.
 In fact we obtain the following:
 \begin{theorem}
 	Let $p,q \in S_x(M)$ and let $f: S_x(M) \to S_x(M)$ $\Lang$-morphism such that $f(p) = f(q)$.
@@ -398,15 +411,10 @@ We identify $\J$ with a subset of $S_x(M)$ since, as observed above, the embeddi
 	So $L_{\infty,M}(a)$ corresponds to $L_{\infty,\J}(r(a))$.
 \end{proof}
 
-
-The following theorem gives a way of representing any fixed $g \in G := Aut(\J)$.
+The following theorem gives a way of representing any fixed $g \in G := Aut(\J)$ as some $\sigma \in Aut(\U)$.
 
 \begin{theorem}
-	Let $g \in G$. Then there exist:
-	\begin{itemize}
-		\item	$j: \J \to S(\U)$ embedding
-		\item	$h \in Aut(\U)$ extending $f$
-	\end{itemize}
+	Let $g \in G$. Then there exist $j: \J \to S(\U)$ embedding, $h \in Aut(\U)$
 	such that $S(e) \circ S(h) \circ j = S(e) \circ j \circ g$. 
 	Since $S(e)$ is just restriction on parameters, identifing elements of $\J$ with their copy in $S(\U)$, this is equivalent to saying that:
 	$\forall p \in \J \ S(h)(p) \restriction M = g(p) \restriction M$.
@@ -459,6 +467,256 @@ The following theorem gives a way of representing any fixed $g \in G := Aut(\J)$
 	\end{tikzcd}\]
 	
 	Then it is clear that $S(e) \circ S(h) \circ j = S(e) \circ j \circ g$.
+
+\end{proof}
+
+
+Given $f,g \in G$ we say $f \sim g$ if $f,g$ move the classes the same way (meaning they give the same permutation of $Las_{\J})$ and get $G/\sim \leq Sym(Las_{\J})$.
+We can define $\sim$ on $Aut(S(M)),Aut(\U)$ as well (this gives $Aut_f(\U))$. We then immediately have that $Aut(\U)/\sim$ surjects on $G/ \sim$.
+The natural question at this point is: how much information does $G/\sim$ lose? We prove that no information is lost: $Aut(\U)/\sim \cong G/\sim$.
+We denote $Gal_x := Aut(\U)/\sim$ and $Gal_{\J} := G/\sim$.
+
+\begin{theorem}
+	$Gal_x \cong Gal_{\J}$
+\end{theorem}
+
+\begin{proof}
+	Fix $j: \J \to S_x(\U)$ embedding, $e: M \to \U$ elementary map. Then $S(e) \circ j: \J \to S(M)$ embedding.
+	Denote $J := S(e) \circ j[\J]$. Since $J \cong \J$ we can identify them, getting $j: J \to S_x(\U)$ and $S(e): S(\U) \to S(M)$ is almost a retraction for $j$,
+	meaning that $\forall p \in J \ S(e) \circ j (p) = p$ but possibly $ran(S(e)) \not = J$.
+	View $G = Aut(J)$ and consider $g \in G$. Apply the previous theorem to get $\sigma \in Aut(\U)$ representing $g$.
+	Then $\forall p \in J \ S(e) \circ j \circ g (p) = S(e) \circ S(\sigma) \circ j (p)$. 
+	Note that $S(e) \circ j$ is the embedding of $\J$ in $J$, but as we are already identifying them, it is just the identity.
+	So the equality reduces to $g(p) = S(e) \circ S(\sigma) \circ j (p)$.
+	In particular, this tells us that $S(e) \circ S(\sigma) \circ j (p) \in J$.
+	Now letting $r: S(M) \to J$ retraction for $S(e) \circ j$ one gets that $r \circ S(e) \circ S(\sigma) \circ j (p) = S(e) \circ S(\sigma) \circ j (p)$.
+	It is worth noting that $r \circ S(e)$ is a retraction for $j$.
+	Consider $\alpha: Aut(\U) \to G$, defined as:
+	% https://q.uiver.app/#q=WzAsMTAsWzAsMCwiQXV0KFxcbWF0aGNhbHtVfSkiXSxbMiwwLCJBdXQoUyhcXG1hdGhjYWx7VX0pKSJdLFs0LDAsIkF1dChTKFxcbWF0aGNhbHtNfSkpIl0sWzYsMCwiRyJdLFswLDEsIlxcc2lnbWEiXSxbMiwxLCJTKFxcc2lnbWEpIl0sWzQsMSwiUyhcXHNpZ21hKVxccmVzdHJpY3Rpb25fTSJdLFs2LDEsImciXSxbOCwwLCJHL1xcc2ltIl0sWzgsMSwiW2ddIl0sWzAsMSwiUyJdLFsxLDIsIlMoZSlcXGNpcmMtIl0sWzIsMywial57LTF9IFxcY2lyYyAtXFxjaXJjIGoiXSxbNCw1LCIiLDAseyJzdHlsZSI6eyJ0YWlsIjp7Im5hbWUiOiJtYXBzIHRvIn19fV0sWzUsNiwiIiwwLHsic3R5bGUiOnsidGFpbCI6eyJuYW1lIjoibWFwcyB0byJ9fX1dLFs2LDcsIiIsMCx7InN0eWxlIjp7InRhaWwiOnsibmFtZSI6Im1hcHMgdG8ifX19XSxbMyw4LCJcXHBpX3tcXHNpbX0iXSxbNyw5LCIiLDAseyJzdHlsZSI6eyJ0YWlsIjp7Im5hbWUiOiJtYXBzIHRvIn19fV1d
+\[\begin{tikzcd}
+	{Aut(\mathcal{U})} && {Aut(S(\mathcal{U}))} && G && {Gal_J} \\
+	{\sigma^{-1}} && {S(\sigma)} && g && {[g]}
+	\arrow["{S(\cdot^-1)}", from=1-1, to=1-3]
+	\arrow["{r \circ S(e) \circ -\circ j}", from=1-3, to=1-5]
+	\arrow["{\pi_{\sim}}", from=1-5, to=1-7]
+	\arrow[maps to, from=2-1, to=2-3]
+	\arrow[maps to, from=2-3, to=2-5]
+	\arrow[maps to, from=2-5, to=2-7]
+\end{tikzcd}\]
+
+	We need to prove that:
+	\begin{enumerate}
+		\item	$\alpha$ is well defined: we only need to verify that $r \circ S(e) \circ S(\sigma) \circ j \in G$.
+			It is clear that it is a morphism from $J$ to $J$. By --prop 2.6, Hrushovski-- it is an automorphism.
+		\item	$\alpha$ is a group morphism: before proceeding to the proof, we suggest the reader to take a look at the figure below to have in mind what $\alpha$ looks like.
+			\begin{itemize}
+				\item	The big square is some $\U'$ elementary $\U$-saturated extension of $\U$.
+				\item	Orange, scattered lines are the Lascar partition	
+				\item 	Red lines are the $\equiv_M$ partition (so we get $S(M)$)
+				\item	Green lines are the $\equiv_{\U}$ partition (so we get $S(\U)$)
+				\item	$J$ consists of the purple elements of $S(M)$ (left-top and left-medium rectangles)
+				\item	$j[J]$ consists of the pink elements of $S(\U)$ (left-top and left-medium small rectangles)
+			\end{itemize}
+			$\alpha$ follows the following path:
+			\begin{enumerate}
+				\item	Start with some $p \in J$ (the left-top in the figure).
+				\item	Apply $j$ (scattered yellow arrow passing from $S(M)$ to $S(\U)$).
+				\item	Apply $S(\sigma)$ (blue arrow, possibly changing Lascar class).
+				\item	Apply $S(e)$ (scattered yellow arrow passing from $S(\U)$ to $S(M)$).
+				\item	Apply $r$ (red arrow that returns in $J$)
+			\end{enumerate}
+		
+			Let $\sigma^{-1},\tau^{-1} \in Aut(\U)$. We want to prove that 
+			$\forall p \in J \ \alpha((\sigma \circ \tau)^{-1})[p] = \alpha(\tau^{-1} \circ \sigma^{-1})[p] =
+			\alpha(\tau^{-1}) \circ \alpha(\sigma^{-1})[p]$.
+			Equivalently: 
+			$L_{\infty}(r \circ S(e) \circ S(\tau) \circ j \circ r \circ S(e) \circ S(\sigma) \circ j (p) , r \circ S(e) \circ S(\tau) \circ S(\sigma) \circ j (p))$ holds.
+			First observe that $L_1(S(e) \circ S(\sigma) \circ j (p), r \circ S(e) \circ S(\sigma) \circ j (p))$ holds.
+			Then, as $r \circ S(e) \circ j$ is the identity, we also get
+			$L_1(S(e) \circ S(\sigma) \circ j (p), r \circ S(e) \circ j \circ r \circ S(e) \circ S(\sigma) \circ j (p))$ holds.
+			Then $L_2(S(e) \circ S(\sigma) \circ j (p) , S(e) \circ j \circ r \circ S(e) \circ S(\sigma) \circ j (p))$ holds.
+			Finally, as $Las_M$ and $Las_{\U}$ coincide, we get
+			$L_{\infty}(S(\sigma) \circ j (p), j \circ r \circ S(e) \circ S(\sigma) \circ j (p))$ holds.
+			At this point we only need to prove that 
+			$\forall a,b \in S(\U) \ L_1(a,b) \Rightarrow L_{\infty}(r \circ S(e) \circ S(\tau) a, r \circ S(e) \circ S(\tau) b)$.
+			This is because $L_1(a,b) \Rightarrow \atp(a,b) \models L_1(a,b)$ and consequently 
+			$\atp(S(\tau)(a),S(\tau)(b)) \models L_1(S(\tau)(a),S(\tau)(b))$.
+			Now use the fact that $Las_M$ and $Las_{\U}$ coincide to have
+			$L_{\infty}(r \circ S(e) \circ S(\tau) (a), r \circ S(e) \circ S(\tau) (b))$ holds.
+			Finally inverses are preserved too, since $r \circ S(e) \circ j = Id$.
+
+
+
+% https://q.uiver.app/#q=WzAsMTAwLFsxLDIsIlxcYnVsbGV0Il0sWzIsMiwiXFxidWxsZXQiXSxbMywyLCJcXGJ1bGxldCJdLFs0LDIsIlxcYnVsbGV0Il0sWzUsMiwiXFxidWxsZXQiXSxbNiwyLCJcXGJ1bGxldCJdLFs3LDIsIlxcYnVsbGV0Il0sWzgsMiwiXFxidWxsZXQiXSxbOSwyLCJcXGJ1bGxldCJdLFsxLDMsIlxcYnVsbGV0Il0sWzIsMywiXFxidWxsZXQiXSxbMywzLCJcXGJ1bGxldCJdLFs0LDMsIlxcYnVsbGV0Il0sWzUsMywiXFxidWxsZXQiXSxbNiwzLCJcXGJ1bGxldCJdLFs3LDMsIlxcYnVsbGV0Il0sWzgsMywiXFxidWxsZXQiXSxbOSwzLCJcXGJ1bGxldCJdLFswLDEsIlxcYnVsbGV0Il0sWzAsOSwiXFxidWxsZXQiXSxbMCwyLCJcXGJ1bGxldCJdLFswLDMsIlxcYnVsbGV0Il0sWzAsNCwiXFxidWxsZXQiXSxbMCw1LCJcXGJ1bGxldCJdLFswLDYsIlxcYnVsbGV0Il0sWzAsNywiXFxidWxsZXQiXSxbMCw4LCJcXGJ1bGxldCJdLFsxLDQsIlxcYnVsbGV0Il0sWzIsNCwiXFxidWxsZXQiXSxbMyw0LCJcXGJ1bGxldCJdLFs0LDQsIlxcYnVsbGV0Il0sWzUsNCwiXFxidWxsZXQiXSxbNiw0LCJcXGJ1bGxldCJdLFs3LDQsIlxcYnVsbGV0Il0sWzgsNCwiXFxidWxsZXQiXSxbOSw0LCJcXGJ1bGxldCJdLFsxLDUsIlxcYnVsbGV0Il0sWzIsNSwiXFxidWxsZXQiXSxbMyw1LCJcXGJ1bGxldCJdLFs0LDUsIlxcYnVsbGV0Il0sWzUsNSwiXFxidWxsZXQiXSxbNiw1LCJcXGJ1bGxldCJdLFs3LDUsIlxcYnVsbGV0Il0sWzgsNSwiXFxidWxsZXQiXSxbOSw1LCJcXGJ1bGxldCJdLFsxLDYsIlxcYnVsbGV0Il0sWzIsNiwiXFxidWxsZXQiXSxbMyw2LCJcXGJ1bGxldCJdLFs0LDYsIlxcYnVsbGV0Il0sWzUsNiwiXFxidWxsZXQiXSxbNiw2LCJcXGJ1bGxldCJdLFs3LDYsIlxcYnVsbGV0Il0sWzgsNiwiXFxidWxsZXQiXSxbOSw2LCJcXGJ1bGxldCJdLFsxLDcsIlxcYnVsbGV0Il0sWzIsNywiXFxidWxsZXQiXSxbMyw3LCJcXGJ1bGxldCJdLFs0LDcsIlxcYnVsbGV0Il0sWzUsNywiXFxidWxsZXQiXSxbNiw3LCJcXGJ1bGxldCJdLFs3LDcsIlxcYnVsbGV0Il0sWzgsNywiXFxidWxsZXQiXSxbOSw3LCJcXGJ1bGxldCJdLFsxLDgsIlxcYnVsbGV0Il0sWzIsOCwiXFxidWxsZXQiXSxbNCw4LCJcXGJ1bGxldCJdLFszLDgsIlxcYnVsbGV0Il0sWzUsOCwiXFxidWxsZXQiXSxbNiw4LCJcXGJ1bGxldCJdLFs3LDgsIlxcYnVsbGV0Il0sWzgsOCwiXFxidWxsZXQiXSxbOSw4LCJcXGJ1bGxldCJdLFsxLDksIlxcYnVsbGV0Il0sWzIsOSwiXFxidWxsZXQiXSxbMyw5LCJcXGJ1bGxldCJdLFs0LDksIlxcYnVsbGV0Il0sWzUsOSwiXFxidWxsZXQiXSxbNiw5LCJcXGJ1bGxldCJdLFs3LDksIlxcYnVsbGV0Il0sWzgsOSwiXFxidWxsZXQiXSxbOSw5LCJcXGJ1bGxldCJdLFsxLDEsIlxcYnVsbGV0Il0sWzIsMSwiXFxidWxsZXQiXSxbMywxLCJcXGJ1bGxldCJdLFs0LDEsIlxcYnVsbGV0Il0sWzUsMSwiXFxidWxsZXQiXSxbNiwxLCJcXGJ1bGxldCJdLFs3LDEsIlxcYnVsbGV0Il0sWzgsMSwiXFxidWxsZXQiXSxbOSwxLCJcXGJ1bGxldCJdLFswLDAsIlxcYnVsbGV0Il0sWzEsMCwiXFxidWxsZXQiXSxbMiwwLCJcXGJ1bGxldCJdLFszLDAsIlxcYnVsbGV0Il0sWzQsMCwiXFxidWxsZXQiXSxbNSwwLCJcXGJ1bGxldCJdLFs2LDAsIlxcYnVsbGV0Il0sWzcsMCwiXFxidWxsZXQiXSxbOCwwLCJcXGJ1bGxldCJdLFs5LDAsIlxcYnVsbGV0Il0sWzkwLDE5LCIiLDIseyJzdHlsZSI6eyJoZWFkIjp7Im5hbWUiOiJub25lIn19fV0sWzkzLDExLCIiLDAseyJjb2xvdXIiOlswLDYwLDYwXSwic3R5bGUiOnsiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX1dLFs5NiwxNCwiIiwwLHsiY29sb3VyIjpbMCw2MCw2MF0sInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbOTksMTcsIiIsMCx7ImNvbG91ciI6WzAsNjAsNjBdLCJzdHlsZSI6eyJoZWFkIjp7Im5hbWUiOiJub25lIn19fV0sWzExLDQ3LCIiLDAseyJjb2xvdXIiOlswLDYwLDYwXSwic3R5bGUiOnsiYm9keSI6eyJuYW1lIjoiYnVsbGV0IGhvbGxvdyJ9LCJoZWFkIjp7Im5hbWUiOiJub25lIn19fV0sWzE0LDUwLCIiLDAseyJjb2xvdXIiOlswLDYwLDYwXSwic3R5bGUiOnsiYm9keSI6eyJuYW1lIjoiYnVsbGV0IGhvbGxvdyJ9LCJoZWFkIjp7Im5hbWUiOiJub25lIn19fV0sWzE3LDUzLCIiLDAseyJjb2xvdXIiOlswLDYwLDYwXSwic3R5bGUiOnsiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX1dLFs0Nyw3NCwiIiwwLHsiY29sb3VyIjpbMCw2MCw2MF0sInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbNTAsNzcsIiIsMCx7ImNvbG91ciI6WzAsNjAsNjBdLCJzdHlsZSI6eyJoZWFkIjp7Im5hbWUiOiJub25lIn19fV0sWzUzLDgwLCIiLDAseyJjb2xvdXIiOlswLDYwLDYwXSwic3R5bGUiOnsiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX1dLFsxOCw4MSwiIiwwLHsiY29sb3VyIjpbMTIwLDYwLDYwXSwic3R5bGUiOnsiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX1dLFs5MSw4MSwiIiwyLHsiY29sb3VyIjpbMTIwLDYwLDYwXSwic3R5bGUiOnsiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX1dLFs4MSw4MiwiIiwyLHsiY29sb3VyIjpbMTIwLDYwLDYwXSwic3R5bGUiOnsiYm9keSI6eyJuYW1lIjoiYnVsbGV0IHNvbGlkIn0sImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbOTIsODIsIiIsMCx7ImNvbG91ciI6WzEyMCw2MCw2MF0sInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbODIsODMsIiIsMCx7ImNvbG91ciI6WzEyMCw2MCw2MF0sInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbMjAsMCwiIiwwLHsiY29sb3VyIjpbMTIwLDYwLDYwXSwic3R5bGUiOnsiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX1dLFs4MSwwLCIiLDAseyJjb2xvdXIiOlsxMjAsNjAsNjBdLCJzdHlsZSI6eyJib2R5Ijp7Im5hbWUiOiJidWxsZXQgc29saWQifSwiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX1dLFswLDEsIiIsMCx7ImNvbG91ciI6WzEyMCw2MCw2MF0sInN0eWxlIjp7ImJvZHkiOnsibmFtZSI6ImJ1bGxldCBzb2xpZCJ9LCJoZWFkIjp7Im5hbWUiOiJub25lIn19fV0sWzgyLDEsIiIsMCx7ImNvbG91ciI6WzEyMCw2MCw2MF0sInN0eWxlIjp7ImJvZHkiOnsibmFtZSI6ImJ1bGxldCBzb2xpZCJ9LCJoZWFkIjp7Im5hbWUiOiJub25lIn19fV0sWzEsMiwiIiwwLHsiY29sb3VyIjpbMTIwLDYwLDYwXSwic3R5bGUiOnsiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX1dLFswLDksIiIsMCx7ImNvbG91ciI6WzEyMCw2MCw2MF0sInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbMSwxMCwiIiwwLHsiY29sb3VyIjpbMTIwLDYwLDYwXSwic3R5bGUiOnsiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX1dLFs4Myw4NCwiIiwwLHsiY29sb3VyIjpbMTIwLDYwLDYwXSwic3R5bGUiOnsiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX1dLFs4NCw4NSwiIiwwLHsiY29sb3VyIjpbMTIwLDYwLDYwXSwic3R5bGUiOnsiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX1dLFs4NSw4NiwiIiwwLHsiY29sb3VyIjpbMTIwLDYwLDYwXSwic3R5bGUiOnsiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX1dLFs4Niw4NywiIiwwLHsiY29sb3VyIjpbMTIwLDYwLDYwXSwic3R5bGUiOnsiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX1dLFs4Nyw4OCwiIiwwLHsiY29sb3VyIjpbMTIwLDYwLDYwXSwic3R5bGUiOnsiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX1dLFs4OCw4OSwiIiwwLHsiY29sb3VyIjpbMTIwLDYwLDYwXSwic3R5bGUiOnsiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX1dLFsyLDMsIiIsMCx7ImNvbG91ciI6WzEyMCw2MCw2MF0sInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbMyw0LCIiLDAseyJjb2xvdXIiOlsxMjAsNjAsNjBdLCJzdHlsZSI6eyJoZWFkIjp7Im5hbWUiOiJub25lIn19fV0sWzQsNSwiIiwwLHsiY29sb3VyIjpbMTIwLDYwLDYwXSwic3R5bGUiOnsiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX1dLFs1LDYsIiIsMCx7ImNvbG91ciI6WzEyMCw2MCw2MF0sInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbNiw3LCIiLDAseyJjb2xvdXIiOlsxMjAsNjAsNjBdLCJzdHlsZSI6eyJoZWFkIjp7Im5hbWUiOiJub25lIn19fV0sWzcsOCwiIiwwLHsiY29sb3VyIjpbMTIwLDYwLDYwXSwic3R5bGUiOnsiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX1dLFswLDgyLCIiLDIseyJjb2xvdXIiOlszMDYsMTAwLDYwXSwic3R5bGUiOnsiYm9keSI6eyJuYW1lIjoiYnVsbGV0IGhvbGxvdyJ9LCJoZWFkIjp7Im5hbWUiOiJub25lIn19fV0sWzkwLDExLCIiLDEseyJjb2xvdXIiOlsyNzAsNjAsNjBdLCJzdHlsZSI6eyJoZWFkIjp7Im5hbWUiOiJub25lIn19fV0sWzkxLDIsIiIsMSx7ImNvbG91ciI6WzI3MCw2MCw2MF0sInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbOTIsODMsIiIsMSx7ImNvbG91ciI6WzI3MCw2MCw2MF0sInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbMTgsMTAsIiIsMix7ImNvbG91ciI6WzI3MCw2MCw2MF0sInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbMjAsOSwiIiwyLHsiY29sb3VyIjpbMjcwLDYwLDYwXSwic3R5bGUiOnsiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX1dLFsyMiwyNywiIiwwLHsiY29sb3VyIjpbMTIwLDYwLDYwXSwic3R5bGUiOnsiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX1dLFsyNywyOCwiIiwwLHsiY29sb3VyIjpbMTIwLDYwLDYwXSwic3R5bGUiOnsiYm9keSI6eyJuYW1lIjoiYnVsbGV0IHNvbGlkIn0sImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbMjgsMjksIiIsMCx7ImNvbG91ciI6WzEyMCw2MCw2MF0sInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbMjksMzAsIiIsMCx7ImNvbG91ciI6WzEyMCw2MCw2MF0sInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbMzAsMzEsIiIsMCx7ImNvbG91ciI6WzEyMCw2MCw2MF0sInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbMzEsMzIsIiIsMCx7ImNvbG91ciI6WzEyMCw2MCw2MF0sInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbMzIsMzMsIiIsMCx7ImNvbG91ciI6WzEyMCw2MCw2MF0sInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbMzMsMzQsIiIsMCx7ImNvbG91ciI6WzEyMCw2MCw2MF0sInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbMzQsMzUsIiIsMCx7ImNvbG91ciI6WzEyMCw2MCw2MF0sInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbMjMsMzYsIiIsMCx7ImNvbG91ciI6WzEyMCw2MCw2MF0sInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbMzYsMzcsIiIsMCx7ImNvbG91ciI6WzEyMCw2MCw2MF0sInN0eWxlIjp7ImJvZHkiOnsibmFtZSI6ImJ1bGxldCBzb2xpZCJ9LCJoZWFkIjp7Im5hbWUiOiJub25lIn19fV0sWzM3LDM4LCIiLDAseyJjb2xvdXIiOlsxMjAsNjAsNjBdLCJzdHlsZSI6eyJoZWFkIjp7Im5hbWUiOiJub25lIn19fV0sWzM4LDM5LCIiLDAseyJjb2xvdXIiOlsxMjAsNjAsNjBdLCJzdHlsZSI6eyJoZWFkIjp7Im5hbWUiOiJub25lIn19fV0sWzM5LDQwLCIiLDAseyJjb2xvdXIiOlsxMjAsNjAsNjBdLCJzdHlsZSI6eyJoZWFkIjp7Im5hbWUiOiJub25lIn19fV0sWzQwLDQxLCIiLDAseyJjb2xvdXIiOlsxMjAsNjAsNjBdLCJzdHlsZSI6eyJoZWFkIjp7Im5hbWUiOiJub25lIn19fV0sWzQxLDQyLCIiLDAseyJjb2xvdXIiOlsxMjAsNjAsNjBdLCJzdHlsZSI6eyJoZWFkIjp7Im5hbWUiOiJub25lIn19fV0sWzQyLDQzLCIiLDAseyJjb2xvdXIiOlsxMjAsNjAsNjBdLCJzdHlsZSI6eyJoZWFkIjp7Im5hbWUiOiJub25lIn19fV0sWzQzLDQ0LCIiLDAseyJjb2xvdXIiOlsxMjAsNjAsNjBdLCJzdHlsZSI6eyJoZWFkIjp7Im5hbWUiOiJub25lIn19fV0sWzk0LDg0LCIiLDAseyJjb2xvdXIiOlsxMjAsNjAsNjBdLCJzdHlsZSI6eyJoZWFkIjp7Im5hbWUiOiJub25lIn19fV0sWzg0LDMsIiIsMCx7ImNvbG91ciI6WzEyMCw2MCw2MF0sInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbMjUsNTQsIiIsMCx7ImNvbG91ciI6WzEyMCw2MCw2MF0sInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbNTQsNTUsIiIsMCx7ImNvbG91ciI6WzEyMCw2MCw2MF0sInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbNTUsNTYsIiIsMCx7ImNvbG91ciI6WzEyMCw2MCw2MF0sInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbNTYsNTcsIiIsMCx7ImNvbG91ciI6WzEyMCw2MCw2MF0sInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbNTcsNTgsIiIsMCx7ImNvbG91ciI6WzEyMCw2MCw2MF0sInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbNTgsNTksIiIsMCx7ImNvbG91ciI6WzEyMCw2MCw2MF0sInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbNTksNjAsIiIsMCx7ImNvbG91ciI6WzEyMCw2MCw2MF0sInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbNjAsNjEsIiIsMCx7ImNvbG91ciI6WzEyMCw2MCw2MF0sInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbNjEsNjIsIiIsMCx7ImNvbG91ciI6WzEyMCw2MCw2MF0sInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbMjYsNjMsIiIsMCx7ImNvbG91ciI6WzEyMCw2MCw2MF0sInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbNjMsNjQsIiIsMCx7ImNvbG91ciI6WzEyMCw2MCw2MF0sInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbNjQsNjYsIiIsMCx7ImNvbG91ciI6WzEyMCw2MCw2MF0sInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbNjYsNjUsIiIsMCx7ImNvbG91ciI6WzEyMCw2MCw2MF0sInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbNjUsNjcsIiIsMCx7ImNvbG91ciI6WzEyMCw2MCw2MF0sInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbNjcsNjgsIiIsMCx7ImNvbG91ciI6WzEyMCw2MCw2MF0sInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbNjgsNjksIiIsMCx7ImNvbG91ciI6WzEyMCw2MCw2MF0sInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbNjksNzAsIiIsMCx7ImNvbG91ciI6WzEyMCw2MCw2MF0sInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbNzAsNzEsIiIsMCx7ImNvbG91ciI6WzEyMCw2MCw2MF0sInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbOSwyNywiIiwxLHsiY29sb3VyIjpbMTIwLDYwLDYwXSwic3R5bGUiOnsiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX1dLFsyNywzNiwiIiwxLHsiY29sb3VyIjpbMTIwLDYwLDYwXSwic3R5bGUiOnsiYm9keSI6eyJuYW1lIjoiYnVsbGV0IHNvbGlkIn0sImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbMzYsNDUsIiIsMSx7ImNvbG91ciI6WzEyMCw2MCw2MF0sInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbNDUsNTQsIiIsMSx7ImNvbG91ciI6WzEyMCw2MCw2MF0sInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbNTQsNjMsIiIsMSx7ImNvbG91ciI6WzEyMCw2MCw2MF0sInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbNjMsNzIsIiIsMSx7ImNvbG91ciI6WzEyMCw2MCw2MF0sInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbMywxMiwiIiwxLHsiY29sb3VyIjpbMTIwLDYwLDYwXSwic3R5bGUiOnsiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX1dLFsxMiwzMCwiIiwxLHsiY29sb3VyIjpbMTIwLDYwLDYwXSwic3R5bGUiOnsiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX1dLFsxMCwyOCwiIiwxLHsiY29sb3VyIjpbMTIwLDYwLDYwXSwic3R5bGUiOnsiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX1dLFsyOCwzNywiIiwxLHsiY29sb3VyIjpbMTIwLDYwLDYwXSwic3R5bGUiOnsiYm9keSI6eyJuYW1lIjoiYnVsbGV0IHNvbGlkIn0sImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbMzcsNDYsIiIsMSx7ImNvbG91ciI6WzEyMCw2MCw2MF0sInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbNDYsNTUsIiIsMSx7ImNvbG91ciI6WzEyMCw2MCw2MF0sInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbNTUsNjQsIiIsMSx7ImNvbG91ciI6WzEyMCw2MCw2MF0sInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbNjQsNzMsIiIsMSx7ImNvbG91ciI6WzEyMCw2MCw2MF0sInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbMzAsMzksIiIsMSx7ImNvbG91ciI6WzEyMCw2MCw2MF0sInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbMzksNDgsIiIsMSx7ImNvbG91ciI6WzEyMCw2MCw2MF0sInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbNDgsNTcsIiIsMSx7ImNvbG91ciI6WzEyMCw2MCw2MF0sInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbNTcsNjUsIiIsMSx7ImNvbG91ciI6WzEyMCw2MCw2MF0sInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbNjUsNzUsIiIsMSx7ImNvbG91ciI6WzEyMCw2MCw2MF0sInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbOTUsODUsIiIsMSx7ImNvbG91ciI6WzEyMCw2MCw2MF0sInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbODUsNCwiIiwxLHsiY29sb3VyIjpbMTIwLDYwLDYwXSwic3R5bGUiOnsiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX1dLFs0LDEzLCIiLDEseyJjb2xvdXIiOlsxMjAsNjAsNjBdLCJzdHlsZSI6eyJoZWFkIjp7Im5hbWUiOiJub25lIn19fV0sWzEzLDMxLCIiLDEseyJjb2xvdXIiOlsxMjAsNjAsNjBdLCJzdHlsZSI6eyJoZWFkIjp7Im5hbWUiOiJub25lIn19fV0sWzMxLDQwLCIiLDEseyJjb2xvdXIiOlsxMjAsNjAsNjBdLCJzdHlsZSI6eyJoZWFkIjp7Im5hbWUiOiJub25lIn19fV0sWzQwLDQ5LCIiLDEseyJjb2xvdXIiOlsxMjAsNjAsNjBdLCJzdHlsZSI6eyJoZWFkIjp7Im5hbWUiOiJub25lIn19fV0sWzQ5LDU4LCIiLDEseyJjb2xvdXIiOlsxMjAsNjAsNjBdLCJzdHlsZSI6eyJoZWFkIjp7Im5hbWUiOiJub25lIn19fV0sWzU4LDY3LCIiLDEseyJjb2xvdXIiOlsxMjAsNjAsNjBdLCJzdHlsZSI6eyJoZWFkIjp7Im5hbWUiOiJub25lIn19fV0sWzY3LDc2LCIiLDEseyJjb2xvdXIiOlsxMjAsNjAsNjBdLCJzdHlsZSI6eyJoZWFkIjp7Im5hbWUiOiJub25lIn19fV0sWzk3LDg3LCIiLDEseyJjb2xvdXIiOlsxMjAsNjAsNjBdLCJzdHlsZSI6eyJoZWFkIjp7Im5hbWUiOiJub25lIn19fV0sWzg3LDYsIiIsMSx7ImNvbG91ciI6WzEyMCw2MCw2MF0sInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbNiwxNSwiIiwxLHsiY29sb3VyIjpbMTIwLDYwLDYwXSwic3R5bGUiOnsiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX1dLFsxNSwzMywiIiwxLHsiY29sb3VyIjpbMTIwLDYwLDYwXSwic3R5bGUiOnsiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX1dLFszMyw0MiwiIiwxLHsiY29sb3VyIjpbMTIwLDYwLDYwXSwic3R5bGUiOnsiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX1dLFs0Miw1MSwiIiwxLHsiY29sb3VyIjpbMTIwLDYwLDYwXSwic3R5bGUiOnsiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX1dLFs1MSw2MCwiIiwxLHsiY29sb3VyIjpbMTIwLDYwLDYwXSwic3R5bGUiOnsiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX1dLFs2MCw2OSwiIiwxLHsiY29sb3VyIjpbMTIwLDYwLDYwXSwic3R5bGUiOnsiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX1dLFs2OSw3OCwiIiwxLHsiY29sb3VyIjpbMTIwLDYwLDYwXSwic3R5bGUiOnsiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX1dLFs5OCw4OCwiIiwxLHsiY29sb3VyIjpbMTIwLDYwLDYwXSwic3R5bGUiOnsiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX1dLFs4OCw3LCIiLDEseyJjb2xvdXIiOlsxMjAsNjAsNjBdLCJzdHlsZSI6eyJoZWFkIjp7Im5hbWUiOiJub25lIn19fV0sWzcsMTYsIiIsMSx7ImNvbG91ciI6WzEyMCw2MCw2MF0sInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbMTYsMzQsIiIsMSx7ImNvbG91ciI6WzEyMCw2MCw2MF0sInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbMzQsNDMsIiIsMSx7ImNvbG91ciI6WzEyMCw2MCw2MF0sInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbNDMsNTIsIiIsMSx7ImNvbG91ciI6WzEyMCw2MCw2MF0sInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbNTIsNjEsIiIsMSx7ImNvbG91ciI6WzEyMCw2MCw2MF0sInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbNjEsNzAsIiIsMSx7ImNvbG91ciI6WzEyMCw2MCw2MF0sInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbNzAsNzksIiIsMSx7ImNvbG91ciI6WzEyMCw2MCw2MF0sInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbMjEsNDcsIiIsMSx7ImNvbG91ciI6WzI3MCw2MCw2MF0sInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbMzYsMjgsIiIsMSx7ImNvbG91ciI6WzMwNiwxMDAsNjBdfV0sWzIyLDQ2LCIiLDEseyJjb2xvdXIiOlsyNzAsNjAsNjBdLCJzdHlsZSI6eyJoZWFkIjp7Im5hbWUiOiJub25lIn19fV0sWzksMzgsIiIsMSx7ImNvbG91ciI6WzI3MCw2MCw2MF0sInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbMTAsMjksIiIsMSx7ImNvbG91ciI6WzI3MCw2MCw2MF0sInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbMjMsNDUsIiIsMSx7ImNvbG91ciI6WzI3MCw2MCw2MF0sInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbNDIsMzQsIiIsMSx7ImNvbG91ciI6WzE3OSwxMDAsNjBdLCJzdHlsZSI6eyJib2R5Ijp7Im5hbWUiOiJidWxsZXQgaG9sbG93In0sImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbOTMsODIsIiIsMCx7ImNvbG91ciI6WzYwLDYwLDYwXSwic3R5bGUiOnsiYm9keSI6eyJuYW1lIjoic3F1aWdnbHkifX19XSxbMjEsMCwiIiwwLHsiY29sb3VyIjpbNjAsNjAsNjBdLCJzdHlsZSI6eyJib2R5Ijp7Im5hbWUiOiJzcXVpZ2dseSJ9fX1dLFszMywxNCwiIiwwLHsiY29sb3VyIjpbNjAsNjAsNjBdLCJzdHlsZSI6eyJib2R5Ijp7Im5hbWUiOiJzcXVpZ2dseSJ9fX1dLFszNCwxNywiIiwwLHsiY29sb3VyIjpbNjAsNjAsNjBdLCJzdHlsZSI6eyJib2R5Ijp7Im5hbWUiOiJzcXVpZ2dseSJ9fX1dLFs0Myw1MywiIiwwLHsiY29sb3VyIjpbNjAsNjAsNjBdLCJzdHlsZSI6eyJib2R5Ijp7Im5hbWUiOiJzcXVpZ2dseSJ9fX1dLFs0Miw1MCwiIiwwLHsiY29sb3VyIjpbNjAsNjAsNjBdLCJzdHlsZSI6eyJib2R5Ijp7Im5hbWUiOiJzcXVpZ2dseSJ9fX1dLFszMyw0MywiIiwxLHsiY29sb3VyIjpbMTc5LDEwMCw2MF0sInN0eWxlIjp7ImJvZHkiOnsibmFtZSI6ImJ1bGxldCBob2xsb3cifSwiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX1dLFs5MCw5OSwiIiwxLHsic3R5bGUiOnsiaGVhZCI6eyJuYW1lIjoibm9uZSJ9fX1dLFsyMSwxNywiIiwxLHsiY29sb3VyIjpbMzAsNjAsNjBdLCJzdHlsZSI6eyJib2R5Ijp7Im5hbWUiOiJzcXVpZ2dseSJ9LCJoZWFkIjp7Im5hbWUiOiJub25lIn19fV0sWzI0LDUzLCIiLDEseyJjb2xvdXIiOlszMCw2MCw2MF0sInN0eWxlIjp7ImJvZHkiOnsibmFtZSI6InNxdWlnZ2x5In0sImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbMTksODAsIiIsMix7InN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbMTE3LDExOCwiIiwwLHsic2hvcnRlbiI6eyJzb3VyY2UiOjIwLCJ0YXJnZXQiOjIwfSwiY29sb3VyIjpbMzA2LDEwMCw2MF0sInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbMTEyLDExNiwiIiwyLHsic2hvcnRlbiI6eyJzb3VyY2UiOjIwLCJ0YXJnZXQiOjIwfSwiY29sb3VyIjpbMzA2LDEwMCw2MF0sInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbMTc5LDE0MSwiIiwxLHsic2hvcnRlbiI6eyJzb3VyY2UiOjIwLCJ0YXJnZXQiOjIwfSwiY29sb3VyIjpbMzA2LDEwMCw2MF0sInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbMTUwLDE4NywiIiwwLHsic2hvcnRlbiI6eyJzb3VyY2UiOjIwLCJ0YXJnZXQiOjIwfSwiY29sb3VyIjpbMzA2LDEwMCw2MF0sInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbMTM1LDIzMCwiIiwxLHsic2hvcnRlbiI6eyJzb3VyY2UiOjIwLCJ0YXJnZXQiOjIwfSwiY29sb3VyIjpbMTc5LDEwMCw2MF19XSxbMTA1LDEwNCwiIiwwLHsic2hvcnRlbiI6eyJzb3VyY2UiOjIwLCJ0YXJnZXQiOjIwfSwiY29sb3VyIjpbMCw2MCw2MF19XV0=
+\[\begin{tikzcd}
+	\bullet & \bullet & \bullet & \bullet & \bullet & \bullet & \bullet & \bullet & \bullet & \bullet \\
+	\bullet & \bullet & \bullet & \bullet & \bullet & \bullet & \bullet & \bullet & \bullet & \bullet \\
+	\bullet & \bullet & \bullet & \bullet & \bullet & \bullet & \bullet & \bullet & \bullet & \bullet \\
+	\bullet & \bullet & \bullet & \bullet & \bullet & \bullet & \bullet & \bullet & \bullet & \bullet \\
+	\bullet & \bullet & \bullet & \bullet & \bullet & \bullet & \bullet & \bullet & \bullet & \bullet \\
+	\bullet & \bullet & \bullet & \bullet & \bullet & \bullet & \bullet & \bullet & \bullet & \bullet \\
+	\bullet & \bullet & \bullet & \bullet & \bullet & \bullet & \bullet & \bullet & \bullet & \bullet \\
+	\bullet & \bullet & \bullet & \bullet & \bullet & \bullet & \bullet & \bullet & \bullet & \bullet \\
+	\bullet & \bullet & \bullet & \bullet & \bullet & \bullet & \bullet & \bullet & \bullet & \bullet \\
+	\bullet & \bullet & \bullet & \bullet & \bullet & \bullet & \bullet & \bullet & \bullet & \bullet
+	\arrow[no head, from=1-1, to=1-10]
+	\arrow[""{name=0, anchor=center, inner sep=0}, draw={rgb,255:red,153;green,92;blue,214}, no head, from=1-1, to=4-4]
+	\arrow[no head, from=1-1, to=10-1]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=1-2, to=2-2]
+	\arrow[draw={rgb,255:red,153;green,92;blue,214}, no head, from=1-2, to=3-4]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=1-3, to=2-3]
+	\arrow[draw={rgb,255:red,153;green,92;blue,214}, no head, from=1-3, to=2-4]
+	\arrow[draw={rgb,255:red,214;green,214;blue,92}, squiggly, from=1-4, to=2-3]
+	\arrow[draw={rgb,255:red,214;green,92;blue,92}, no head, from=1-4, to=4-4]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=1-5, to=2-5]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=1-6, to=2-6]
+	\arrow[draw={rgb,255:red,214;green,92;blue,92}, no head, from=1-7, to=4-7]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=1-8, to=2-8]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=1-9, to=2-9]
+	\arrow[draw={rgb,255:red,214;green,92;blue,92}, no head, from=1-10, to=4-10]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=2-1, to=2-2]
+	\arrow[draw={rgb,255:red,153;green,92;blue,214}, no head, from=2-1, to=4-3]
+	\arrow[""{name=1, anchor=center, inner sep=0}, "\bullet"{marking, text={rgb,255:red,92;green,214;blue,92}}, draw={rgb,255:red,92;green,214;blue,92}, no head, from=2-2, to=2-3]
+	\arrow[""{name=2, anchor=center, inner sep=0}, "\bullet"{marking, text={rgb,255:red,92;green,214;blue,92}}, draw={rgb,255:red,92;green,214;blue,92}, no head, from=2-2, to=3-2]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=2-3, to=2-4]
+	\arrow[""{name=3, anchor=center, inner sep=0}, "\bullet"{marking, text={rgb,255:red,92;green,214;blue,92}}, draw={rgb,255:red,92;green,214;blue,92}, no head, from=2-3, to=3-3]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=2-4, to=2-5]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=2-5, to=2-6]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=2-5, to=3-5]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=2-6, to=2-7]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=2-6, to=3-6]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=2-7, to=2-8]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=2-8, to=2-9]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=2-8, to=3-8]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=2-9, to=2-10]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=2-9, to=3-9]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=3-1, to=3-2]
+	\arrow[draw={rgb,255:red,153;green,92;blue,214}, no head, from=3-1, to=4-2]
+	\arrow["\bullet"{marking, text=\pgfkeysvalueof{/tikz/commutative diagrams/background color}}, "\circ"{marking, text={rgb,255:red,255;green,51;blue,235}}, draw={rgb,255:red,255;green,51;blue,235}, no head, from=3-2, to=2-3]
+	\arrow[""{name=4, anchor=center, inner sep=0}, "\bullet"{marking, text={rgb,255:red,92;green,214;blue,92}}, draw={rgb,255:red,92;green,214;blue,92}, no head, from=3-2, to=3-3]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=3-2, to=4-2]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=3-3, to=3-4]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=3-3, to=4-3]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=3-4, to=3-5]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=3-5, to=3-6]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=3-5, to=4-5]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=3-6, to=3-7]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=3-6, to=4-6]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=3-7, to=3-8]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=3-8, to=3-9]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=3-8, to=4-8]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=3-9, to=3-10]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=3-9, to=4-9]
+	\arrow[draw={rgb,255:red,214;green,214;blue,92}, squiggly, from=4-1, to=3-2]
+	\arrow[color={rgb,255:red,214;green,153;blue,92}, squiggly, no head, from=4-1, to=4-10]
+	\arrow[draw={rgb,255:red,153;green,92;blue,214}, no head, from=4-1, to=7-4]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=4-2, to=5-2]
+	\arrow[draw={rgb,255:red,153;green,92;blue,214}, no head, from=4-2, to=6-4]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=4-3, to=5-3]
+	\arrow[draw={rgb,255:red,153;green,92;blue,214}, no head, from=4-3, to=5-4]
+	\arrow[""{name=5, anchor=center, inner sep=0}, "\bullet"{marking, text=\pgfkeysvalueof{/tikz/commutative diagrams/background color}}, "\circ"{marking, text={rgb,255:red,214;green,92;blue,92}}, draw={rgb,255:red,214;green,92;blue,92}, no head, from=4-4, to=7-4]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=4-5, to=5-5]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=4-6, to=5-6]
+	\arrow[""{name=6, anchor=center, inner sep=0}, "\bullet"{marking, text=\pgfkeysvalueof{/tikz/commutative diagrams/background color}}, "\circ"{marking, text={rgb,255:red,214;green,92;blue,92}}, draw={rgb,255:red,214;green,92;blue,92}, no head, from=4-7, to=7-7]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=4-8, to=5-8]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=4-9, to=5-9]
+	\arrow[draw={rgb,255:red,214;green,92;blue,92}, no head, from=4-10, to=7-10]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=5-1, to=5-2]
+	\arrow[draw={rgb,255:red,153;green,92;blue,214}, no head, from=5-1, to=7-3]
+	\arrow[""{name=7, anchor=center, inner sep=0}, "\bullet"{marking, text={rgb,255:red,92;green,214;blue,92}}, draw={rgb,255:red,92;green,214;blue,92}, no head, from=5-2, to=5-3]
+	\arrow[""{name=8, anchor=center, inner sep=0}, "\bullet"{marking, text={rgb,255:red,92;green,214;blue,92}}, draw={rgb,255:red,92;green,214;blue,92}, no head, from=5-2, to=6-2]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=5-3, to=5-4]
+	\arrow[""{name=9, anchor=center, inner sep=0}, "\bullet"{marking, text={rgb,255:red,92;green,214;blue,92}}, draw={rgb,255:red,92;green,214;blue,92}, no head, from=5-3, to=6-3]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=5-4, to=5-5]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=5-5, to=5-6]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=5-5, to=6-5]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=5-6, to=5-7]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=5-6, to=6-6]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=5-7, to=5-8]
+	\arrow[draw={rgb,255:red,214;green,214;blue,92}, squiggly, from=5-8, to=4-7]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=5-8, to=5-9]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=5-8, to=6-8]
+	\arrow["\bullet"{marking, text=\pgfkeysvalueof{/tikz/commutative diagrams/background color}}, "\circ"{marking, text={rgb,255:red,51;green,255;blue,252}}, draw={rgb,255:red,51;green,255;blue,252}, no head, from=5-8, to=6-9]
+	\arrow[draw={rgb,255:red,214;green,214;blue,92}, squiggly, from=5-9, to=4-10]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=5-9, to=5-10]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=5-9, to=6-9]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=6-1, to=6-2]
+	\arrow[draw={rgb,255:red,153;green,92;blue,214}, no head, from=6-1, to=7-2]
+	\arrow[draw={rgb,255:red,255;green,51;blue,235}, from=6-2, to=5-3]
+	\arrow[""{name=10, anchor=center, inner sep=0}, "\bullet"{marking, text={rgb,255:red,92;green,214;blue,92}}, draw={rgb,255:red,92;green,214;blue,92}, no head, from=6-2, to=6-3]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=6-2, to=7-2]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=6-3, to=6-4]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=6-3, to=7-3]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=6-4, to=6-5]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=6-5, to=6-6]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=6-5, to=7-5]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=6-6, to=6-7]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=6-6, to=7-6]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=6-7, to=6-8]
+	\arrow[""{name=11, anchor=center, inner sep=0}, "\bullet"{marking, text=\pgfkeysvalueof{/tikz/commutative diagrams/background color}}, "\circ"{marking, text={rgb,255:red,51;green,255;blue,252}}, draw={rgb,255:red,51;green,255;blue,252}, no head, from=6-8, to=5-9]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=6-8, to=6-9]
+	\arrow[draw={rgb,255:red,214;green,214;blue,92}, squiggly, from=6-8, to=7-7]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=6-8, to=7-8]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=6-9, to=6-10]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=6-9, to=7-9]
+	\arrow[draw={rgb,255:red,214;green,214;blue,92}, squiggly, from=6-9, to=7-10]
+	\arrow[color={rgb,255:red,214;green,153;blue,92}, squiggly, no head, from=7-1, to=7-10]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=7-2, to=8-2]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=7-3, to=8-3]
+	\arrow[draw={rgb,255:red,214;green,92;blue,92}, no head, from=7-4, to=10-4]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=7-5, to=8-5]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=7-6, to=8-6]
+	\arrow[draw={rgb,255:red,214;green,92;blue,92}, no head, from=7-7, to=10-7]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=7-8, to=8-8]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=7-9, to=8-9]
+	\arrow[draw={rgb,255:red,214;green,92;blue,92}, no head, from=7-10, to=10-10]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=8-1, to=8-2]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=8-2, to=8-3]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=8-2, to=9-2]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=8-3, to=8-4]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=8-3, to=9-3]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=8-4, to=8-5]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=8-5, to=8-6]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=8-5, to=9-5]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=8-6, to=8-7]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=8-6, to=9-6]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=8-7, to=8-8]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=8-8, to=8-9]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=8-8, to=9-8]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=8-9, to=8-10]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=8-9, to=9-9]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=9-1, to=9-2]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=9-2, to=9-3]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=9-2, to=10-2]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=9-3, to=9-4]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=9-3, to=10-3]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=9-4, to=9-5]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=9-5, to=9-6]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=9-5, to=10-5]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=9-6, to=9-7]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=9-6, to=10-6]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=9-7, to=9-8]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=9-8, to=9-9]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=9-8, to=10-8]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=9-9, to=9-10]
+	\arrow[draw={rgb,255:red,92;green,214;blue,92}, no head, from=9-9, to=10-9]
+	\arrow[no head, from=10-1, to=10-10]
+	\arrow[draw={rgb,255:red,51;green,255;blue,252}, between={0.2}{0.8}, Rightarrow, nfold, from=0, to=11]
+	\arrow[draw={rgb,255:red,255;green,51;blue,235}, between={0.2}{0.8}, equals, nfold, from=1, to=2]
+	\arrow[draw={rgb,255:red,255;green,51;blue,235}, between={0.2}{0.8}, equals, nfold, from=4, to=3]
+	\arrow[draw={rgb,255:red,214;green,92;blue,92}, between={0.2}{0.8}, Rightarrow, nfold, from=6, to=5]
+	\arrow[draw={rgb,255:red,255;green,51;blue,235}, between={0.2}{0.8}, equals, nfold, from=8, to=7]
+	\arrow[draw={rgb,255:red,255;green,51;blue,235}, between={0.2}{0.8}, equals, nfold, from=10, to=9]
+\end{tikzcd}\]
+
+		\item	$\alpha$ is surjective: this follows from the previous theorem.
+		\item	$Ker(\alpha) = \sim$: $\supseteq$ is clear, so we prove $\subseteq$.
+			Let $\sigma^{-1} \in Ker(\alpha)$. By contradiction let $p \in S(\U)$ such that $S(\sigma)[p] \not = [p]$.
+			Then let $q = r \circ S(e) (p)$. Since $\sigma^{-1} \in Ker(\alpha)$ we get that $L_{\infty}(r \circ S(e) \circ S(\sigma) \circ j (q), q)$ holds.
+			From $L_1(p,j(q))$, $L_{\infty}(r \circ S(e) \circ S(\sigma) \circ j (q), q)$
+			we deduce, since $r \circ S(e)$ retraction for $j$, that $L_{\infty}(S(\sigma) \circ j (q), j(q))$ and we conclude. 
+
+	\end{enumerate}
 
 \end{proof}
 
